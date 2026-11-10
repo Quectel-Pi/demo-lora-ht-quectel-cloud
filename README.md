@@ -169,7 +169,7 @@ cmake -B build -S . -G Ninja \
 cmake --build build -j4
 ```
 
-编译前需要三处补丁（详见仓库 `docs/M2-DEPLOY.md`）：
+编译前需要三处补丁：
 
 1. 示例 `CMakeLists.txt` 增加 `lib/LoRaMac-node/src/radio/sx126x` 头文件路径；
 2. `src/boards/rp2040/gpio-board.c` 的回调加 `(gpio_irq_callback_t)` 强转（GCC 14 将其视为错误）；
@@ -278,6 +278,5 @@ App 查询窗口右端已额外留 5 分钟余量，可覆盖手机时钟偏慢�
 # 技术支持与贡献
 
 - 仓库：https://github.com/Quectel-Pi/demo-lora-ht-quectel-cloud
-- 部署细节与踩坑记录：`docs/M2-DEPLOY.md`
 - 硬件问题反馈时请附上：`journalctl -u lora-pkt-fwd` 输出、`lsusb`、节点串口日志、ChirpStack 设备 `last_seen_at`
 
