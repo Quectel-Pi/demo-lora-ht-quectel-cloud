@@ -1,0 +1,13 @@
+# 构建产物
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.iml
+
+# 移远云官方 Android SDK 二进制（从控制台下载后放入 app/libs/）
+android/app/libs/*.aar
+
+# 系统
+.DS_Store

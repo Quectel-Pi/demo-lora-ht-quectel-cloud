@@ -1,0 +1,18 @@
+[Unit]
+Description=LoRaWAN telemetry API (MQTT -> PostgreSQL + REST)
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/lora/api
+EnvironmentFile=/etc/lora-telemetry.env
+ExecStart=/usr/bin/python3 /opt/lora/api/telemetry_api.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

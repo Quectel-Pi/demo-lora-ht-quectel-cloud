@@ -1,0 +1,17 @@
+[Unit]
+Description=LoRa packet forwarder (SX1302 Gateway HAT on M2)
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/lora/src/sx1302_hal/packet_forwarder
+ExecStartPre=/opt/lora/src/sx1302_hal/packet_forwarder/reset_lgw.sh start
+ExecStart=/usr/bin/stdbuf -oL -eL /opt/lora/src/sx1302_hal/packet_forwarder/lora_pkt_fwd -c /opt/lora/src/sx1302_hal/packet_forwarder/global_conf.json
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

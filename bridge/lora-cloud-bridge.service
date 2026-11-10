@@ -1,0 +1,17 @@
+[Unit]
+Description=LoRa temp/humidity -> Quectel Cloud bridge
+After=network-online.target telemetry-api.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+EnvironmentFile=/etc/lora-cloud.env
+Environment=PYTHONUNBUFFERED=1
+WorkingDirectory=/home/pi/lora-cloud-bridge
+ExecStart=/usr/bin/python3 -u /home/pi/lora-cloud-bridge/main_lora.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
