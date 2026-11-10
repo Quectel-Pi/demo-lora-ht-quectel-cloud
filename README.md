@@ -187,7 +187,7 @@ curl -s -H "Authorization: Bearer $KEY" "$API/device-profiles?limit=5"
 记录返回中的 `applicationId` 与 `deviceProfileId`，然后登记设备：
 
 ```bash
-EUI=e663b0359711822a          # 换成你的 DevEUI
+EUI=<DevEUI>                  # 换成你的 DevEUI
 APP_ID=<applicationId>
 PROFILE_ID=<deviceProfileId>
 APPKEY=<AppKey，32 位十六进制>
@@ -388,9 +388,9 @@ cp /opt/lora/node/config.example.h ./config.h
 编辑 `config.h`，填入设备凭据（与 ChirpStack 中登记的 DevEUI / JoinEUI / AppKey 一致）：
 
 ```c
-#define LORAWAN_DEVICE_EUI      "e663b0359711822a"
-#define LORAWAN_APP_EUI         "0000000000000000"
-#define LORAWAN_APP_KEY         "07d54f0bc4780fcf326590a12083167b"
+#define LORAWAN_DEVICE_EUI      "<你的 DevEUI，16 位十六进制>"
+#define LORAWAN_APP_EUI         "<你的 JoinEUI，通常全 0>"
+#define LORAWAN_APP_KEY         "<你的 AppKey，32 位十六进制>"
 ```
 
 **7.4 应用构建补丁**
